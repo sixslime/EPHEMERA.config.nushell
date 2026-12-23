@@ -4,3 +4,6 @@
 [submodule "scripts/zoxide_h"]
 	path = scripts/zoxide_h
 	url = git@github.com:sixslime/config.nushell.zoxide_h.git
+[submodule "scripts/dp"]
+	path = scripts/dp
+	url = https://github.com/sixslime/config.nushell.dp
