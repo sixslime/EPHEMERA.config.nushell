@@ -54,7 +54,9 @@ $env.config.hooks.env_change.PWD = $env.config.hooks.env_change.PWD?
 | default []
 | append {||
     if (which direnv | is-empty) { return }
-    ^direnv export json | from json | default {} | load-env
+    let changes = ^direnv export json | from json | default {} | transpose name value
+    hide-env --ignore-errors ...($changes | where value == null | get name)
+    $changes | where value != null | transpose -rd | load-env
 };
 
 source ./commands.nu
