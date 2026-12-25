@@ -20,6 +20,10 @@
 # remove welcome message:
 $env.config.show_banner = false;
 
+# compatibility:
+$env.XDG_CACHE_HOME = ($nu.home-dir | path join ".cache")
+$env.XDG_DATA_HOME = ($nu.home-dir | path join ".local" "share")
+
 # path:
 $env.path ++= [
     ~/Desktop/user_PATH,
@@ -42,6 +46,7 @@ use zoxide_h *;
 use dp;
 
 # direnv:
+$env.DIRENV_CONFIG = [$nu.home-dir, '.config', 'direnv'] | path join;
 $env.config.hooks.env_change.PWD = $env.config.hooks.env_change.PWD?
 | default []
 | append {||
