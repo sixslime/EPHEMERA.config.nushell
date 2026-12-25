@@ -41,6 +41,14 @@ use universal/std *;
 use zoxide_h *;
 use dp;
 
+# direnv:
+$env.config.hooks.env_change.PWD = $env.config.hooks.env_change.PWD?
+| default []
+| append {||
+    if (which direnv | is-empty) { return }
+    ^direnv export json | from json | default {} | load-env
+};
+
 # colors:
 $env.config.color_config.separator = "white";
 $env.config.color_config.row_index = "white_bold";
