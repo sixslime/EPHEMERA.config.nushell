@@ -39,6 +39,7 @@ $env.config.hooks.display_output = {
 # modules:
 use universal/std *;
 use zoxide_h *;
+use dp;
 
 # colors:
 $env.config.color_config.separator = "white";
