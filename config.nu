@@ -23,6 +23,7 @@ $env.config.show_banner = false;
 # compatibility:
 $env.XDG_CACHE_HOME = ($nu.home-dir | path join ".cache")
 $env.XDG_DATA_HOME = ($nu.home-dir | path join ".local" "share")
+$env.EDITOR = 'code';
 
 # path:
 $env.path ++= [
@@ -39,6 +40,8 @@ $env.config.hooks.display_output = {
         table
     }
 }
+$env.config.color_config.separator = "white";
+$env.config.color_config.row_index = "white_bold";
 
 # modules:
 use universal/std *;
@@ -53,10 +56,6 @@ $env.config.hooks.env_change.PWD = $env.config.hooks.env_change.PWD?
     if (which direnv | is-empty) { return }
     ^direnv export json | from json | default {} | load-env
 };
-
-# colors:
-$env.config.color_config.separator = "white";
-$env.config.color_config.row_index = "white_bold";
 
 source ./commands.nu
 
